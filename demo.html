@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillForge Hub Demo</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 40px; background: #f7f7f7; }
+      .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+      button { padding: 10px 15px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; }
+      pre { background: #111827; color: #f9fafb; padding: 15px; border-radius: 8px; overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>SkillForge Hub Demo</h1>
+    <div class="card">
+      <h2>Backend Health Check</h2>
+      <button onclick="checkHealth()">Check API</button>
+      <pre id="healthOutput">Click the button</pre>
+    </div>
+
+    <div class="card">
+      <h2>Project Gallery</h2>
+      <button onclick="loadProjects()">Load Projects</button>
+      <pre id="projectsOutput">Click the button</pre>
+    </div>
+
+    <script>
+      async function checkHealth() {
+        const res = await fetch('http://localhost:5005/api/health');
+        const data = await res.json();
+        document.getElementById('healthOutput').textContent = JSON.stringify(data, null, 2);
+      }
+
+      async function loadProjects() {
+        const res = await fetch('http://localhost:5005/api/projects');
+        const data = await res.json();
+        document.getElementById('projectsOutput').textContent = JSON.stringify(data, null, 2);
+      }
+    </script>
+  </body>
+</html>

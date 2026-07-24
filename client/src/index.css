@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --primary-from: #4F46E5; /* indigo */
+  --primary-to: #7C3AED;   /* violet */
+  --accent-success: #10B981; /* emerald */
+}
+
+html, body, #root { height: 100%; }
+html { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+body { @apply bg-slate-50 text-slate-900; }
+
+/* Layout */
+.container { max-width: 1150px; }
+
+/* Glass / card styles */
+.glass { background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.card { @apply bg-white rounded-xl shadow-sm p-6 border border-slate-100; }
+.card-dark { @apply bg-slate-800 text-white rounded-xl shadow-sm p-6 border border-slate-700; }
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(90deg,var(--primary-from),var(--primary-to));
+  @apply text-white px-4 py-2 rounded-lg font-semibold shadow transition-transform duration-150;
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: .98 }
+.btn-ghost { @apply bg-transparent border border-slate-200 text-slate-800 px-3 py-2 rounded-lg; }
+.btn-ghost-dark { @apply bg-transparent border border-slate-700 text-white px-3 py-2 rounded-lg; }
+
+/* Inputs */
+.form-input { @apply w-full rounded-lg px-3 py-2 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900 }
+.form-input-dark { @apply w-full rounded-lg px-3 py-2 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-800 text-white }
+
+/* Global form element defaults so text is always readable in both themes */
+input, textarea, select, .form-input {
+  @apply w-full rounded-lg px-3 py-2 border border-slate-200 bg-white text-slate-900;
+}
+input::placeholder, textarea::placeholder { color: rgba(15,23,42,0.45) }
+
+.dark input, .dark textarea, .dark select, .dark .form-input {
+  @apply bg-slate-800 border-slate-700 text-white;
+}
+.dark input::placeholder, .dark textarea::placeholder { color: rgba(255,255,255,0.45) }
+
+textarea { min-height: 140px }
+
+/* badge */
+.badge { font-size: .75rem; font-weight:600; padding:.25rem .75rem; border-radius:9999px; background:rgba(99,102,241,0.12); color:var(--primary-from); display:inline-block }
+
+/* Animations */
+.fade-in { animation: fadeIn 420ms ease both; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(6px)} to { opacity:1; transform: translateY(0)} }
+
+/* Utility: subtle hover lift */
+.card-interactive { @apply transition-transform duration-200 ease-in-out; }
+.card-interactive:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(2,6,23,0.12); }
+
+/* responsive spacing helpers used in Layout */
+.page-section { @apply py-16 md:py-24 }
+
+/* Dark theme support (class="dark" on html) */
+.dark body { @apply bg-slate-900 text-slate-100 }
+.dark .card { @apply bg-slate-800 text-white border-slate-700 }
+.dark .btn-ghost { @apply text-white border-slate-700 }
+.dark .form-input { @apply bg-slate-800 border-slate-700 text-white }
